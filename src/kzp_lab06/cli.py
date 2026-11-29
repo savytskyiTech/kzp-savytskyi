@@ -32,6 +32,9 @@ def main(argv: list[str] | None = None) -> int:
     except DataError as error:
         _print_data_error(error)
         return 2
+    except OSError as error:
+        print(f"File error: {error.strerror} ({error.filename})", file=sys.stderr)
+        return 2
     return 0
 
 
