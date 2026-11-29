@@ -73,7 +73,7 @@ print(format_report(summary), end="")
 Ручний запуск CI через GitHub CLI:
 
 ```bash
-gh workflow run ci.yml --repo savytskyiTech/kzp-savytskyi --ref lab06/vet-clinic
+gh api --method POST repos/savytskyiTech/kzp-savytskyi/actions/workflows/ci.yml/dispatches -f ref=lab06/vet-clinic
 ```
 
 ## Робочий процес
