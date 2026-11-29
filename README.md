@@ -70,6 +70,12 @@ print(format_report(summary), end="")
 з номером рядка та полем, помилки файлової системи — англійською; обидва види йдуть
 у `stderr` без traceback.
 
+Ручний запуск CI через GitHub CLI:
+
+```bash
+gh workflow run ci.yml --repo savytskyiTech/kzp-savytskyi --ref lab06/vet-clinic
+```
+
 ## Робочий процес
 
 Issue → гілка → малі коміти → Pull Request (`Closes #N`) → зелений CI → merge.
