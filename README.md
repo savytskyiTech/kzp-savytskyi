@@ -7,7 +7,7 @@ Python-лабораторні роботи курсу «Кросплатформ
 | Лаба | Тема | Пакет | Стан |
 |------|------|-------|------|
 | 6 | Обробка даних засобами Python (CSV, колекції, звіт, CLI) | `kzp_lab06` | реалізовано |
-| 7 | Об'єктно-орієнтована обробка даних (`@property`, `@dataclass`, підтипи) | `kzp_lab07` | — |
+| 7 | Об'єктно-орієнтована обробка даних (`@property`, `@dataclass`, підтипи) | `kzp_lab07` | реалізовано |
 
 Варіант: 21 · Предметна область: ветеринарна клініка · Python 3.11+
 
@@ -81,4 +81,21 @@ gh api --method POST repos/savytskyiTech/kzp-savytskyi/actions/workflows/ci.yml/
 Issue → гілка → малі коміти → Pull Request (`Closes #N`) → зелений CI → merge.
 Гілка `main` змінюється лише через Pull Request; інфраструктурна гілка — `python/infra`.
 
-Звіт про виконання — у [REPORT.md](REPORT.md).
+## Лабораторна № 7
+
+`kzp_lab07` використовує моделі `VetVisit`, `RoutineVisit`, `UrgentVisit`,
+контракт `Billable` та `ReportSummary` із `@dataclass(frozen=True)`.
+Завантажувач створює об’єкти, analysis працює через `final_cost()`,
+а `ReportWriter` керує відкриттям і закриттям файлу.
+
+```bash
+kzp-report07 data/input_lab07.csv reports/summary_lab07.txt
+# або:
+python -m kzp_lab07.cli data/input_lab07.csv reports/summary_lab07.txt
+```
+
+Необов’язковий стовпець `urgency` приймає `routine` або `urgent`.
+Відсутній або порожній стовпець означає плановий візит; ургентна надбавка — 50 %.
+Поріг `500.0` застосовується до остаточної вартості. Старий CSV також підтримується.
+
+Звіти: [ЛР № 6](REPORT.md), [ЛР № 7](REPORT_LAB07.md).

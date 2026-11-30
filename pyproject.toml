@@ -18,6 +18,7 @@ dev = [
 
 [project.scripts]
 kzp-report = "kzp_lab06.cli:main"
+kzp-report07 = "kzp_lab07.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
