@@ -1,0 +1,28 @@
+# Віртуальні середовища
+.venv/
+.venv-*/
+
+# Збірка та пакування
+build/
+dist/
+*.egg-info/
+
+# Кеші
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Локальні результати запуску (приклад звіту наводиться у REPORT.md)
+reports/*
+!reports/.gitkeep
+
+# IDE та ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Секрети
+.env
+*.pem
