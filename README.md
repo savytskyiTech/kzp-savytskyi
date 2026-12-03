@@ -1,15 +1,15 @@
 # kzp-python
 
-[![Python checks](https://github.com/<ЛОГІН>/<РЕПОЗИТОРІЙ>/actions/workflows/ci.yml/badge.svg)](https://github.com/<ЛОГІН>/<РЕПОЗИТОРІЙ>/actions/workflows/ci.yml)
+[![Python checks](https://github.com/savytskyiTech/kzp-savytskyi/actions/workflows/ci.yml/badge.svg)](https://github.com/savytskyiTech/kzp-savytskyi/actions/workflows/ci.yml)
 
 Python-лабораторні роботи курсу «Кросплатформні засоби програмування» (НУ «Львівська політехніка»).
 
 | Лаба | Тема | Пакет | Стан |
 |------|------|-------|------|
-| 6 | Обробка даних засобами Python (CSV, колекції, звіт, CLI) | `kzp_lab06` | каркас |
+| 6 | Обробка даних засобами Python (CSV, колекції, звіт, CLI) | `kzp_lab06` | реалізовано |
 | 7 | Об'єктно-орієнтована обробка даних (`@property`, `@dataclass`, підтипи) | `kzp_lab07` | — |
 
-Варіант: `<№>` · Предметна область: `<назва>` · Python 3.11+
+Варіант: 21 · Предметна область: ветеринарна клініка · Python 3.11+
 
 ## Структура
 
@@ -39,9 +39,42 @@ ruff format --check .
 python -m build --wheel
 
 python -m kzp_lab06.cli data/input.csv reports/summary.txt
+# або після встановлення:
+kzp-report data/input.csv reports/summary.txt
 ```
 
-Код завершення CLI: `0` — успіх, `2` — помилка даних (повідомлення в stderr).
+Заголовок CSV: `animal,species,owner,date,diagnosis,cost`; порядок стовпців довільний.
+Дата — `YYYY-MM-DD`, вартість — скінченний невід’ємний `float` із десятковою крапкою.
+У `data/input.csv` є 6 прикладів, зокрема коми в лапках і візит вартістю рівно `500.0`.
+
+Звіт охоплює лише візити з `cost > 500.0`. Поріг — константа `THRESHOLD` модуля
+`analysis`, яка є типовим значенням параметра `threshold` у `make_summary`.
+За рівної максимальної вартості обирається найраніша дата, потім кличка та власник
+за алфавітом. Порожній відбір дає нульові показники та «немає» для відсутніх значень.
+
+Приклад додаткової метрики й підпису (через Python API):
+
+```python
+from pathlib import Path
+
+from kzp_lab06.analysis import make_summary
+from kzp_lab06.loader import load_records
+from kzp_lab06.reporting import format_report
+
+records = load_records(Path("data/input.csv"))
+summary = make_summary(records, "cost", cost="Загальна вартість")
+print(format_report(summary), end="")
+```
+
+Код завершення CLI: `0` — успіх, `2` — помилка. Помилки даних виводяться українською
+з номером рядка та полем, помилки файлової системи — англійською; обидва види йдуть
+у `stderr` без traceback.
+
+Ручний запуск CI через GitHub CLI:
+
+```bash
+gh api --method POST repos/savytskyiTech/kzp-savytskyi/actions/workflows/ci.yml/dispatches -f ref=lab06/vet-clinic
+```
 
 ## Робочий процес
 
